@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hariharan S — Cloud Engineer, Linux Admin &amp; Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Hariharan S — Computer Science & Engineering graduate specializing in Linux administration, AWS/Azure/GCP cloud engineering, and full stack web development." />
+  <meta property="og:title" content="Hariharan S — Cloud &amp; Full Stack Portfolio" />
+  <meta property="og:description" content="Interactive systems console and portfolio showcasing Linux administration, cloud computing, and full stack engineering." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071614'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23ff7a59' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f1e8' font-family='monospace' font-weight='700' font-size='26'%3EHS%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient aurora backdrop, dot grid, interactive FX canvas & normal-pointer halo -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas class="cursor-canvas" id="cursorCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="reticle tl"></span>
+    <span class="reticle tr"></span>
+    <span class="reticle bl"></span>
+    <span class="reticle br"></span>
+    <span class="cursor-orbit"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Hariharan S home">
+        <span class="brand-mark">HS</span>
+        <span class="brand-text">
+          <span class="brand-name">hariharan<span class="accent">.sh</span></span>
+          <span class="brand-sub" id="liveClock">IST --:--:--</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#profile">Profile</a>
+        <a href="#stack">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn cmd-trigger" id="cmdTrigger" type="button" aria-label="Open command palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+          <span class="cmd-label">Commands</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="icon-btn cursor-toggle" id="cursorToggle" type="button" aria-label="Toggle custom pointer animations" title="Toggle pointer FX" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m4 4 7.07 17 2.51-7.39L21 11.07z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#profile"><span>01</span> Profile</a>
+      <a href="#stack"><span>02</span> Stack</a>
+      <a href="#experience"><span>03</span> Experience</a>
+      <a href="#projects"><span>04</span> Projects</a>
+      <a href="#credentials"><span>05</span> Credentials</a>
+      <a href="#contact"><span>06</span> Contact</a>
+      <div class="mobile-drawer-footer">
+        <button class="btn btn-primary btn-block" type="button" id="mobileCmdBtn">Open Command Palette</button>
+        <div class="mobile-socials">
+          <a href="https://github.com/hari130800" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/hariharan130800" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>READY TO DEPLOY</span>
+            <span class="status-sep">/</span>
+            <span>DHARMAPURI, INDIA</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hariharan S
+            <span class="hero-serif">builds reliable <em>systems</em> &amp; crisp web interfaces.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Computer Science &amp; Engineering graduate focused on <strong>Linux Administration</strong>,
+            <strong>Cloud Computing (AWS, Azure, GCP)</strong>, and <strong>Full Stack Web Development</strong>
+            with React.js, JavaScript, HTML, CSS, and Python.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Inspect Projects</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" data-copy="hariharan130800@gmail.com" data-copy-label="Email address">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span>Copy Email</span>
+            </button>
+            <a href="https://github.com/hari130800" target="_blank" rel="noreferrer" class="btn btn-ghost">
+              <span>GitHub ↗</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <span class="meta-label">Primary Role</span>
+              <span class="meta-value">Cloud · Linux · Full Stack</span>
+            </div>
+            <div>
+              <span class="meta-label">Education</span>
+              <span class="meta-value">B.E. CSE · 2022 – 2026</span>
+            </div>
+            <div>
+              <span class="meta-label">Latest Intern</span>
+              <span class="meta-value">vSphere Technologies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Interactive Linux Terminal -->
+        <div class="terminal-wrap reveal" style="--delay: 120ms;">
+          <div class="terminal-card" id="heroTerminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot amber"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="terminal-title">hariharan@cloud: ~ (bash)</div>
+              <div class="terminal-bar-actions">
+                <span class="terminal-badge" id="termCmdCount">0 cmds</span>
+                <button type="button" class="term-clear-btn" id="termClearBtn" title="Clear terminal">clear</button>
+              </div>
+            </div>
+
+            <div class="terminal-body" id="terminalOutput" role="log" aria-live="polite" aria-label="Interactive terminal output"></div>
+
+            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+              <label for="terminalInput" class="prompt">
+                <span class="prompt-user">visitor</span><span class="prompt-sep">@</span><span class="prompt-host">hari.sh</span><span class="prompt-path">:~$</span>
+              </label>
+              <input
+                id="terminalInput"
+                type="text"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                placeholder="Type 'help', 'neofetch', or 'sudo hire-me'..."
+                aria-label="Terminal command input"
+              />
+              <button type="submit" class="term-run-btn" aria-label="Run command">↵</button>
+            </form>
+          </div>
+
+          <div class="quick-cmds" aria-label="Quick terminal commands">
+            <span class="quick-cmds-label">Try:</span>
+            <button type="button" class="chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="chip" data-cmd="skills">skills</button>
+            <button type="button" class="chip" data-cmd="projects">projects</button>
+            <button type="button" class="chip" data-cmd="neofetch">neofetch</button>
+            <button type="button" class="chip" data-cmd="sudo hire-me">sudo hire-me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Tech Marquee Strip -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LINUX ADMINISTRATION</span><i class="mq-dot"></i>
+        <span>AWS CLOUD</span><i class="mq-dot"></i>
+        <span>GOOGLE CLOUD (GCP)</span><i class="mq-dot"></i>
+        <span>MICROSOFT AZURE</span><i class="mq-dot"></i>
+        <span>REACT.JS</span><i class="mq-dot"></i>
+        <span>PYTHON</span><i class="mq-dot"></i>
+        <span>FULL STACK DEV</span><i class="mq-dot"></i>
+        <span>SHELL SCRIPTING</span><i class="mq-dot"></i>
+        <span>NETWORKING</span><i class="mq-dot"></i>
+        <span>BIG DATA ML</span><i class="mq-dot"></i>
+        <span>AI CHATBOT</span><i class="mq-dot"></i>
+        <span>UI/UX DESIGN</span><i class="mq-dot"></i>
+        <span>LINUX ADMINISTRATION</span><i class="mq-dot"></i>
+        <span>AWS CLOUD</span><i class="mq-dot"></i>
+        <span>GOOGLE CLOUD (GCP)</span><i class="mq-dot"></i>
+        <span>MICROSOFT AZURE</span><i class="mq-dot"></i>
+        <span>REACT.JS</span><i class="mq-dot"></i>
+        <span>PYTHON</span><i class="mq-dot"></i>
+        <span>FULL STACK DEV</span><i class="mq-dot"></i>
+        <span>SHELL SCRIPTING</span><i class="mq-dot"></i>
+        <span>NETWORKING</span><i class="mq-dot"></i>
+        <span>BIG DATA ML</span><i class="mq-dot"></i>
+        <span>AI CHATBOT</span><i class="mq-dot"></i>
+        <span>UI/UX DESIGN</span><i class="mq-dot"></i>
+      </div>
+    </div>
+
+    <!-- Resume Telemetry Strip -->
+    <section class="metrics-strip" aria-label="Portfolio highlights">
+      <div class="container metrics-grid">
+        <div class="metric-cell reveal" data-count-target="2">
+          <span class="metric-num">02</span>
+          <div class="metric-info">
+            <strong>Industry Internships</strong>
+            <span>vSphere Technologies &amp; Livewire</span>
+          </div>
+        </div>
+        <div class="metric-cell reveal" style="--delay: 70ms;" data-count-target="3">
+          <span class="metric-num">03</span>
+          <div class="metric-info">
+            <strong>Featured Builds</strong>
+            <span>Full Stack · Big Data ML · AI Chatbot</span>
+          </div>
+        </div>
+        <div class="metric-cell reveal" style="--delay: 140ms;" data-count-target="4">
+          <span class="metric-num">04</span>
+          <div class="metric-info">
+            <strong>Certifications</strong>
+            <span>Python · Oracle BI · GCP · Linux</span>
+          </div>
+        </div>
+        <div class="metric-cell reveal" style="--delay: 210ms;" data-count-target="3">
+          <span class="metric-num">03</span>
+          <div class="metric-info">
+            <strong>Cloud Platforms</strong>
+            <span>AWS · Google Cloud · Microsoft Azure</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Profile -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">01 / PROFILE.MD</div>
+          <h2 class="section-title">Bridging infrastructure discipline with frontend craft.</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-narrative reveal">
+            <p class="lead-para">
+              I'm a motivated and detail-oriented Computer Science &amp; Engineering graduate with hands-on
+              exposure spanning both <strong>web development</strong> and <strong>cloud infrastructure</strong>.
+            </p>
+            <p>
+              On the systems side, I work with <strong>Linux system administration</strong>, shell scripting,
+              networking fundamentals, server management, automation, and scalable infrastructure deployment
+              across <strong>AWS</strong>, <strong>Microsoft Azure</strong>, and <strong>Google Cloud</strong>.
+            </p>
+            <p>
+              On the product side, I enjoy crafting clean, responsive interfaces with <strong>React.js</strong>,
+              <strong>JavaScript</strong>, <strong>HTML</strong>, <strong>CSS</strong>, and <strong>Python</strong> —
+              backed by regular practice in UI/UX design and competitive coding.
+            </p>
+
+            <div class="profile-pillars">
+              <article class="pillar">
+                <span class="pillar-index">A</span>
+                <h3>Linux &amp; Automation</h3>
+                <p>System administration, shell scripting, server management, and networking basics.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar-index">B</span>
+                <h3>Cloud Infrastructure</h3>
+                <p>Working exposure across AWS, Google Cloud Platform (GCP), and Microsoft Azure.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar-index">C</span>
+                <h3>Full Stack Web</h3>
+                <p>Responsive frontends in React.js paired with Python-powered web applications.</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="spec-sheet reveal" style="--delay: 100ms;" aria-label="System specification card">
+            <div class="spec-header">
+              <span>SYSTEM_SPEC</span>
+              <span class="spec-live"><span class="status-dot"></span> ACTIVE</span>
+            </div>
+            <dl class="spec-list">
+              <div><dt>HOST</dt><dd>Hariharan S</dd></div>
+              <div><dt>LOCATION</dt><dd>Dharmapuri, India</dd></div>
+              <div><dt>DEGREE</dt><dd>B.E. Computer Science &amp; Eng.</dd></div>
+              <div><dt>COLLEGE</dt><dd>Jayalakshmi Institute of Tech.</dd></div>
+              <div><dt>COHORT</dt><dd>2022 – 2026</dd></div>
+              <div><dt>LANGUAGES</dt><dd>English (Fluent) · Hindi (Int.)</dd></div>
+              <div><dt>FOCUS</dt><dd>Cloud · Linux · Full Stack</dd></div>
+              <div><dt>INTERESTS</dt><dd>Coding Contests · UI/UX Design</dd></div>
+            </dl>
+            <div class="spec-footer">
+              <a href="https://www.linkedin.com/in/hariharan130800" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/hari130800" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <button type="button" class="text-btn" data-copy="+91 9345989627" data-copy-label="Phone number">Copy Phone</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Stack Matrix -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-head head-with-controls reveal">
+          <div>
+            <div class="section-kicker">02 / STACK.YAML</div>
+            <h2 class="section-title">Evidence-backed capabilities.</h2>
+            <p class="section-sub">Click any capability to inspect where it appears across internships, projects, and certifications.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter skills">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-skill-filter="cloud">Cloud &amp; Linux</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-skill-filter="web">Web &amp; Full Stack</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-skill-filter="core">Core &amp; Design</button>
+          </div>
+        </div>
+
+        <div class="stack-layout">
+          <div class="skill-grid reveal" id="skillGrid"></div>
+
+          <aside class="skill-inspector reveal" style="--delay: 100ms;" id="skillInspector" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-label">CAPABILITY INSPECTOR</span>
+              <span class="inspector-cat" id="inspectorCat">CLOUD &amp; LINUX</span>
+            </div>
+            <h3 id="inspectorTitle">Linux Administration</h3>
+            <p id="inspectorDesc"></p>
+            <div class="inspector-evidence">
+              <span class="inspector-sublabel">Applied &amp; Verified In</span>
+              <ul id="inspectorList"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Experience Journal -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">03 / SYSTEMD_JOURNAL</div>
+          <h2 class="section-title">Internship experience.</h2>
+          <p class="section-sub">Hands-on exposure across cloud operations, Linux systems, and full stack engineering.</p>
+        </div>
+
+        <div class="timeline" id="experienceList">
+          <article class="exp-card reveal">
+            <div class="exp-rail">
+              <span class="exp-dot active"></span>
+              <span class="exp-line"></span>
+            </div>
+            <div class="exp-body">
+              <div class="exp-meta-row">
+                <span class="exp-date">JAN 2026 — MAR 2026</span>
+                <span class="exp-badge">BANGALORE, IN</span>
+              </div>
+              <div class="exp-head">
+                <div>
+                  <h3>Linux Administrator &amp; Cloud Computing Intern</h3>
+                  <p class="exp-company">vSphere Technologies</p>
+                </div>
+                <span class="exp-tag">Infrastructure</span>
+              </div>
+              <ul class="exp-points">
+                <li>Performed Linux system administration tasks and day-to-day server operations.</li>
+                <li>Worked with the Amazon Web Services (AWS) cloud platform.</li>
+                <li>Assisted in cloud deployment workflows and scalable infrastructure management.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="mini-tag">Linux</span>
+                <span class="mini-tag">AWS</span>
+                <span class="mini-tag">Cloud Deployment</span>
+                <span class="mini-tag">Infrastructure</span>
+                <span class="mini-tag">Shell Scripting</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card reveal" style="--delay: 90ms;">
+            <div class="exp-rail">
+              <span class="exp-dot"></span>
+            </div>
+            <div class="exp-body">
+              <div class="exp-meta-row">
+                <span class="exp-date">AUG 2024 — SEP 2024</span>
+                <span class="exp-badge">COIMBATORE, IN</span>
+              </div>
+              <div class="exp-head">
+                <div>
+                  <h3>Web Development Intern</h3>
+                  <p class="exp-company">Livewire Hope College</p>
+                </div>
+                <span class="exp-tag">Full Stack</span>
+              </div>
+              <ul class="exp-points">
+                <li>Developed web applications using Python.</li>
+                <li>Worked on end-to-end full stack development projects.</li>
+                <li>Built and contributed to React.js frontend projects.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="mini-tag">Python</span>
+                <span class="mini-tag">React.js</span>
+                <span class="mini-tag">Full Stack</span>
+                <span class="mini-tag">JavaScript</span>
+                <span class="mini-tag">HTML / CSS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Projects -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head head-with-controls reveal">
+          <div>
+            <div class="section-kicker">04 / PROJECTS/</div>
+            <h2 class="section-title">Selected engineering builds.</h2>
+            <p class="section-sub">Open any dossier to explore the concept, architecture flow, and technical stack.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-project-filter="all">All</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-project-filter="fullstack">Full Stack</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-project-filter="ml">Big Data &amp; ML</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-project-filter="ai">AI / Healthcare</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 05: Credentials & Education -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">05 / CERTS_&_EDUCATION</div>
+          <h2 class="section-title">Education, certifications &amp; activities.</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <!-- Education Highlight -->
+          <article class="edu-card reveal">
+            <div class="edu-badge-row">
+              <span class="edu-kicker">ACADEMIC RECORD</span>
+              <span class="edu-year">2022 – 2026</span>
+            </div>
+            <h3>Bachelor of Computer Science and Engineering</h3>
+            <p class="edu-school">Jayalakshmi Institute of Technology</p>
+            <div class="edu-divider"></div>
+            <div class="edu-subgrid">
+              <div>
+                <span class="meta-label">Languages</span>
+                <p class="meta-text">English — Fluent<br />Hindi — Intermediate</p>
+              </div>
+              <div>
+                <span class="meta-label">Extra-Curricular</span>
+                <ul class="compact-list">
+                  <li>Participated in coding competitions</li>
+                  <li>Completed online certifications</li>
+                  <li>Practiced UI/UX design</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certifications Grid -->
+          <div class="certs-grid reveal" style="--delay: 100ms;">
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-id">CERT-01</span>
+                <span class="cert-date">AUG 2024</span>
+              </div>
+              <h3>Web Development using Python</h3>
+              <p>Full stack web application development foundations using Python and modern frontend standards.</p>
+              <span class="cert-status">Verified Credential</span>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-id">CERT-02</span>
+                <span class="cert-date">ORACLE</span>
+              </div>
+              <h3>Oracle Business Intelligence Foundation</h3>
+              <p>Data modeling, reporting fundamentals, and enterprise business intelligence concepts.</p>
+              <span class="cert-status">Verified Credential</span>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-id">CERT-03</span>
+                <span class="cert-date">GCP</span>
+              </div>
+              <h3>Google Cloud Engineering</h3>
+              <p>Core cloud infrastructure, deployment practices, and Google Cloud Platform services.</p>
+              <span class="cert-status">Verified Credential</span>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-id">CERT-04</span>
+                <span class="cert-date">LINUX</span>
+              </div>
+              <h3>Linux Administration</h3>
+              <p>System administration, shell workflows, networking fundamentals, and server operations.</p>
+              <span class="cert-status">Verified Credential</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Contact / Dispatch -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker">06 / DISPATCH</div>
+          <h2 class="section-title">Let's build something dependable together.</h2>
+          <p class="section-sub">Open to Cloud Engineering, Linux Administration, and Full Stack Developer roles and collaborations.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-channels reveal">
+            <div class="channel-card">
+              <div>
+                <span class="meta-label">Email</span>
+                <a href="mailto:hariharan130800@gmail.com" class="channel-value">hariharan130800@gmail.com</a>
+              </div>
+              <button type="button" class="icon-copy" data-copy="hariharan130800@gmail.com" data-copy-label="Email">Copy</button>
+            </div>
+
+            <div class="channel-card">
+              <div>
+                <span class="meta-label">Phone</span>
+                <a href="tel:+919345989627" class="channel-value">+91 9345989627</a>
+              </div>
+              <button type="button" class="icon-copy" data-copy="+91 9345989627" data-copy-label="Phone">Copy</button>
+            </div>
+
+            <div class="channel-card">
+              <div>
+                <span class="meta-label">Location</span>
+                <span class="channel-value">Dharmapuri, India</span>
+              </div>
+              <span class="channel-tag">IST (UTC+5:30)</span>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/hari130800" target="_blank" rel="noreferrer" class="social-link">
+                <span>GitHub</span>
+                <span class="social-handle">@hari130800 ↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/hariharan130800" target="_blank" rel="noreferrer" class="social-link">
+                <span>LinkedIn</span>
+                <span class="social-handle">/in/hariharan130800 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" style="--delay: 100ms;" id="contactForm">
+            <div class="form-head">
+              <span>compose_message.sh</span>
+              <span class="form-hint">Opens mail client or copies payload</span>
+            </div>
+
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Alex Mercer" required />
+            </div>
+
+            <div class="form-row">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="alex@company.com" required />
+            </div>
+
+            <div class="form-row">
+              <label for="senderTopic">Topic</label>
+              <select id="senderTopic" name="topic">
+                <option value="Job Opportunity">Job / Internship Opportunity</option>
+                <option value="Cloud & Linux Collaboration">Cloud &amp; Linux Collaboration</option>
+                <option value="Full Stack Project">Full Stack Project</option>
+                <option value="Say Hello">Just Saying Hello</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about the role, project, or timeline..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send via Email ↗</button>
+              <button type="button" class="btn btn-secondary" id="copyPayloadBtn">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark small">HS</span>
+        <span>© <span id="year">2026</span> Hariharan S · Dharmapuri, India</span>
+      </div>
+      <div class="footer-right">
+        <button type="button" class="text-btn" id="footerCmdBtn">Press Ctrl+K for commands</button>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Dossier Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modalKicker">DOSSIER</span>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Close project dossier">✕</button>
+      </div>
+      <div class="modal-visual" id="modalVisual"></div>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-section">
+        <h4>Key Highlights</h4>
+        <ul id="modalPoints"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Architecture Flow</h4>
+        <div class="arch-flow" id="modalArch"></div>
+      </div>
+      <div class="modal-section">
+        <h4>Stack &amp; Domains</h4>
+        <div class="chip-row" id="modalTags"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://github.com/hari130800" target="_blank" rel="noreferrer" class="btn btn-primary">View GitHub Profile ↗</a>
+        <button type="button" class="btn btn-secondary" id="modalCloseSecondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+    <div class="cmd-card">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmdSearch" placeholder="Jump to section, copy contact, switch theme..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
